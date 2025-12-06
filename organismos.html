@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organismos Rectores - Entrenamiento Deportivo</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            padding-top: 80px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .org-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .org-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .org-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .org-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .org-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        .info-label {
+            color: var(--accent);
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .details-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .details-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #d1d5db;
+        }
+
+        .details-list li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Pyramid Visualization */
+        .pyramid-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 3rem 0;
+        }
+
+        .pyramid-level {
+            text-align: center;
+            padding: 1rem;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.3), rgba(56, 189, 248, 0.1));
+            border: 1px solid var(--accent);
+            color: var(--text-primary);
+            font-weight: bold;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .pyramid-level:hover {
+            background: var(--accent);
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .level-1 {
+            width: 200px;
+        }
+
+        .level-2 {
+            width: 300px;
+        }
+
+        .level-3 {
+            width: 400px;
+        }
+
+        .level-4 {
+            width: 500px;
+        }
+
+        .level-5 {
+            width: 600px;
+        }
+
+        .level-6 {
+            width: 700px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+            padding-left: 2rem;
+            border-left: 2px solid var(--border);
+        }
+
+        .timeline-item {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -2.6rem;
+            top: 0.2rem;
+            width: 1rem;
+            height: 1rem;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 4px solid var(--bg-primary);
+        }
+
+        .timeline-year {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content {
+            color: var(--text-secondary);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-bottom: 2rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <a href="../index.html" class="back-link">← Volver al Inicio</a>
+
+        <h1
+            style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Organismos Rectores</h1>
+
+        <!-- 1. MUNDIAL -->
+        <section class="org-section">
+            <h2 class="section-title">1. Nivel Mundial</h2>
+            <div class="org-card">
+                <div class="org-name">WORLD AQUATICS (Ex-FINA)</div>
+                <div class="org-subtitle">Fédération Internationale de Natation</div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Fundación</span>
+                        <span class="info-value">1908 (Londres)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Sede</span>
+                        <span class="info-value">Lausana, Suiza</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Presidente</span>
+                        <span class="info-value">Husain Al-Musallam</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Miembros</span>
+                        <span class="info-value">209 Federaciones</span>
+                    </div>
+                </div>
+
+                <h3>Disciplinas Reguladas</h3>
+                <ul class="details-list">
+                    <li>Natación en piscina (6 estilos)</li>
+                    <li>Natación en aguas abiertas</li>
+                    <li>Natación artística</li>
+                    <li>Saltos (Clavados)</li>
+                    <li>Waterpolo</li>
+                    <li>Natación en aguas frías (2023)</li>
+                </ul>
+                <a href="https://www.worldaquatics.com" target="_blank"
+                    style="display:inline-block; margin-top:1rem; color:var(--accent); text-decoration:none;">🌐 Sitio
+                    Web Oficial</a>
+            </div>
+        </section>
+
+        <!-- 2. CONTINENTAL -->
+        <section class="org-section">
+            <h2 class="section-title">2. Nivel Continental - Américas</h2>
+            <div class="org-card">
+                <div class="org-name">UNIÓN AMERICANA DE NATACIÓN (UANA)</div>
+                <div class="org-subtitle">United Americas Swimming Association</div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Fundación</span>
+                        <span class="info-value">1948</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Sede</span>
+                        <span class="info-value">Coral Springs, USA</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Presidente</span>
+                        <span class="info-value">Maureen Croes</span>
+                    </div>
+                </div>
+
+                <p style="color: #d1d5db; margin-bottom: 1rem;">Coordina 4 zonas: USA Swimming, NORCANA, CCCAN y
+                    CONSANAT (45 naciones).</p>
+                <a href="https://www.uana-aquatics.org" target="_blank"
+                    style="color:var(--accent); text-decoration:none;">🌐 Sitio Web Oficial</a>
+            </div>
+        </section>
+
+        <!-- 3. SUB-CONTINENTAL -->
+        <section class="org-section">
+            <h2 class="section-title">3. Nivel Sub-Continental - Sudamérica</h2>
+            <div class="org-card">
+                <div class="org-name">CONSANAT</div>
+                <div class="org-subtitle">Confederación Sudamericana de Natación</div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Fundación</span>
+                        <span class="info-value">1929 (Montevideo)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Sede</span>
+                        <span class="info-value">São Paulo, Brasil</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Países</span>
+                        <span class="info-value">10 Miembros</span>
+                    </div>
+                </div>
+                <p style="color: #d1d5db;">Argentina, Bolivia, Brasil, Chile, Colombia, Ecuador, Guyana, Paraguay, Perú,
+                    Uruguay.</p>
+            </div>
+        </section>
+
+        <!-- 4. NACIONAL -->
+        <section class="org-section">
+            <h2 class="section-title">4. Nivel Nacional - Colombia</h2>
+            <div class="org-card">
+                <div class="org-name">FECNA</div>
+                <div class="org-subtitle">Federación Colombiana de Natación</div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Fundación</span>
+                        <span class="info-value">1936</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Sede</span>
+                        <span class="info-value">Bogotá, D.C.</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Presidente</span>
+                        <span class="info-value">Fernando Posada Socha</span>
+                    </div>
+                </div>
+
+                <h3>Estructura</h3>
+                <ul class="details-list">
+                    <li>32 Ligas Departamentales y Distritales</li>
+                    <li>+500 Clubes registrados</li>
+                    <li>Regula: Natación, Clavados, Waterpolo, Artística, Aguas Abiertas.</li>
+                </ul>
+                <a href="https://www.fecna.com" target="_blank" style="color:var(--accent); text-decoration:none;">🌐
+                    Sitio Web Oficial</a>
+            </div>
+        </section>
+
+        <!-- 5. DISTRITAL -->
+        <section class="org-section">
+            <h2 class="section-title">5. Nivel Distrital - Bogotá</h2>
+            <div class="org-card">
+                <div class="org-name">LIGA DE NATACIÓN DE BOGOTÁ</div>
+                <div class="org-subtitle">Afiliada a FECNA e IDRD</div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Fundación</span>
+                        <span class="info-value">1951</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Afiliados</span>
+                        <span class="info-value">+50 Clubes</span>
+                    </div>
+                </div>
+                <p style="color: #d1d5db;">Promueve y desarrolla los deportes acuáticos en la capital, organizando
+                    campeonatos distritales y semilleros.</p>
+            </div>
+        </section>
+
+        <!-- PIRÁMIDE -->
+        <section class="org-section">
+            <h2 class="section-title" style="text-align:center; width:100%; border:none;">Pirámide de Gobernanza</h2>
+            <div class="pyramid-container">
+                <div class="pyramid-level level-1">WORLD AQUATICS (Mundial)</div>
+                <div class="pyramid-level level-2">UANA (Américas)</div>
+                <div class="pyramid-level level-3">CONSANAT (Sudamérica)</div>
+                <div class="pyramid-level level-4">FECNA (Colombia)</div>
+                <div class="pyramid-level level-5">LIGA DE BOGOTÁ (Distrital)</div>
+                <div class="pyramid-level level-6">CLUBES Y NADADORES</div>
+            </div>
+        </section>
+
+        <!-- LÍNEA DE TIEMPO -->
+        <section class="org-section">
+            <h2 class="section-title">Línea de Tiempo Institucional</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1908</div>
+                    <div class="timeline-content">Fundación de la FINA (Londres).</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1929</div>
+                    <div class="timeline-content">Primer Campeonato Sudamericano (CONSANAT).</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1936</div>
+                    <div class="timeline-content">Fundación Federación Colombiana de Natación (FECNA).</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1948</div>
+                    <div class="timeline-content">Creación de la UANA (Juegos Olímpicos Londres).</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1951</div>
+                    <div class="timeline-content">Establecimiento de la Liga de Natación de Bogotá.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2022</div>
+                    <div class="timeline-content">FINA cambia su nombre a World Aquatics.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESTADÍSTICAS -->
+        <section class="org-section">
+            <h2 class="section-title">Datos Relevantes</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">World Aquatics</span>
+                    <span class="info-value">209 Federaciones (Más que la ONU)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Colombia</span>
+                    <span class="info-value">~15,000 Nadadores Competitivos</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Eventos Nacionales</span>
+                    <span class="info-value">+50 Competencias Anuales</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Récords Mundiales</span>
+                    <span class="info-value">164 Reconocidos</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+</body>
+
+</html>
